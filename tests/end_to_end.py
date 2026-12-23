@@ -27,6 +27,9 @@ API, ADMIN = os.environ["CACTUS_API"].rstrip("/"), os.environ["CACTUS_TOKEN"]
 RUN = secrets.token_hex(3)
 TOOLS, MCPIZER, CLOSED = f"text-tools-{RUN}", f"cactus-mcpizer-{RUN}", f"closed-{RUN}"
 
+# Without a version, Docker may reuse a layer with an older cactuskit.
+KIT = "cactuskit>=0.5,<1"
+
 TEXT_TOOLS = '''
 from cactuskit import ApiMethod, HttpStatus, cactuize
 
@@ -62,11 +65,12 @@ def request(method, path, body=None, kind="application/json", token=ADMIN):
 
 
 def deploy(name, files):
+    files = {"requirements.txt": KIT, **files}
     # CACTUSKIT names a folder with a cactuskit that is not released yet
     if os.environ.get("CACTUSKIT"):
         kit = Path(os.environ["CACTUSKIT"])
         files = {**files, **{f"cactuskit/{p.name}": p.read_text() for p in kit.glob("*.py")}}
-        files["requirements.txt"] = files.get("requirements.txt", "cactuskit").replace("cactuskit>=0.5,<1", "cactuskit")
+        files["requirements.txt"] = files["requirements.txt"].replace(KIT, "cactuskit")
     project = request("POST", "/api/v1/repositories", {"name": name})["repository"]["id"]
     archive = io.BytesIO()
     with zipfile.ZipFile(archive, "w") as z:

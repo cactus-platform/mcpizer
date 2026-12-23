@@ -64,7 +64,8 @@ def count(text: str):
     return {"characters": len(text), "words": len(text.split()), "lines": len(text.splitlines())}
 ```
 
-or in the `cactus.yaml` of its project, in any language:
+which needs `cactuskit>=0.5,<1` in the `requirements.txt` of its project. Or in its `cactus.yaml`, in any
+language and without a new library:
 
 ```yaml
 functions:
@@ -142,7 +143,7 @@ call. It speaks MCP `2026-07-28` and `2025-11-25`, without streaming.
 ```sh
 .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest
-CACTUS_API=... CACTUS_TOKEN=<admin token> .venv/bin/python tests/end_to_end.py    # on a Cactus for tests
+CACTUS_API=... CACTUS_TOKEN=<admin token> .venv/bin/python tests/end_to_end.py    # on a Cactus for tests, with Python 3.11+
 ```
 
 [MIT](LICENSE)
