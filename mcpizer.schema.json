@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mcpizer.yaml",
+  "description": "What Cactus MCPizer offers to assistants.",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1, "description": "Version of this format." },
+    "discover": {
+      "description": "Where to look for functions marked with the attribute mcpizer.v1.tool: project or project/environment. The environment is prod by default.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[^/*]+(/[a-z0-9][a-z0-9._-]*)?$" }
+    },
+    "functions": {
+      "description": "Functions to offer whatever their attributes say. The key is the name of the tool.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["target"],
+        "additionalProperties": false,
+        "properties": {
+          "target": { "description": "project/environment/function", "type": "string", "pattern": "^[^/*]+/[^/*]+/[^/*]+$" },
+          "description": { "description": "What the assistant reads. By default, the function's own documentation.", "type": "string", "minLength": 1 },
+          "input": {
+            "description": "The parameters. By default, those that Cactus read in the code.",
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                { "$ref": "#/$defs/type" },
+                {
+                  "type": "object",
+                  "required": ["type"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": { "$ref": "#/$defs/type" },
+                    "description": { "type": "string" },
+                    "enum": { "type": "array", "minItems": 1 },
+                    "required": { "type": "boolean", "default": true }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "cactus_api": {
+      "description": "Actions on Cactus to offer: read (the default), all, or a list. An empty list offers none.",
+      "anyOf": [
+        { "enum": ["read", "all"] },
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ListProjects", "GetProject", "CreateProject", "UpdateProject", "DeleteProject", "DeployProject",
+              "ListFunctions", "GetFunction", "InvokeFunction",
+              "ListEnvironments", "GetEnvironment", "RetireEnvironment",
+              "ListVariables", "GetVariable", "SetVariable", "DeleteVariable",
+              "ReadLogs", "SearchLogs"
+            ]
+          }
+        }
+      ]
+    },
+    "origins": {
+      "description": "Web pages that may use MCPizer from a browser, such as https://chat.example.com. None by default.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^https?://[^/]+$" }
+    }
+  },
+  "$defs": { "type": { "enum": ["string", "number", "integer", "boolean", "object", "array"] } }
+}

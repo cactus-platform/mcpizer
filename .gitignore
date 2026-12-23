@@ -1,0 +1,7 @@
+docs
+__pycache__
+.venv
+.pytest_cache
+.cactus-project
+# yours: the repository only has mcpizer.example.yaml
+mcpizer.yaml

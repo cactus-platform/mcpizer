@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=./mcpizer.schema.json
+# Copy this file to mcpizer.yaml and edit it. Check it with: python3 -m mcpizer
+version: 1
+
+# Projects whose functions marked with the attribute mcpizer.v1.tool become tools.
+# Assistants read what these functions say about themselves: only name projects you trust.
+discover: []
+#  - text-tools            # the same as text-tools/prod
+#  - text-tools/dev
+
+# Functions to offer whatever their attributes say. The key is the name of the tool.
+functions: {}
+#  count_words:
+#    target: text-tools/prod/count
+#    description: Counts characters, words and lines of a text.   # optional
+#    input: { text: string }                                      # optional
+
+# Actions on Cactus: read, all, or a list such as [ListProjects, DeployProject].
+cactus_api: read

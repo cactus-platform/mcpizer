@@ -1,0 +1,18 @@
+version: 1
+project: cactus-mcpizer
+
+environments:
+  prod: { branch: main }
+
+# How MCPizer runs. What it offers is in mcpizer.yaml, which belongs to you.
+functions:
+  mcp:
+    network: cactus
+    warm: 1
+    # The most MCPizer could do. An admin allows less with `cactus limit set`, and every
+    # action also needs the rights of the person who asks.
+    scopes:
+      - cactus.role.owner@*
+      - cactus.v1.project.create@*
+    # mcpizer/cactus.py gives each tool 5 seconds less, to have time to answer.
+    resources: { timeout: 60s }
